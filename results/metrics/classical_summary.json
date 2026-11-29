@@ -1,0 +1,21 @@
+{
+  "svm_rbf": {
+    "accuracy": 0.9106753812636166,
+    "macro_f1": 0.911794964753878,
+    "cv_macro_f1": 0.8991261743422815,
+    "best_params": {
+      "svc__C": 10,
+      "svc__gamma": "scale"
+    }
+  },
+  "random_forest": {
+    "accuracy": 0.8997821350762527,
+    "macro_f1": 0.8983229950824527,
+    "cv_macro_f1": 0.8743838860277974,
+    "best_params": {
+      "max_depth": null,
+      "max_features": "sqrt",
+      "n_estimators": 600
+    }
+  }
+}
