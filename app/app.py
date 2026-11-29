@@ -58,10 +58,18 @@ if not weights:
     st.error("No trained detector found in models/. Run `python -m src.train_yolo ...` first.")
     st.stop()
 
+def val_map50(p: Path) -> float:
+    f = RESULTS / "metrics" / f"detector_{p.stem}.json"
+    return json.loads(f.read_text())["eval"]["mAP50"] if f.exists() else -1.0
+
+
+# Default to the detector with the best validation mAP@0.5.
+default_idx = max(range(len(weights)), key=lambda i: val_map50(weights[i]))
+
 with st.sidebar:
     st.header("Settings")
     w_path = st.selectbox("Detector", weights, format_func=lambda p: p.stem,
-                          index=len(weights) - 1)
+                          index=default_idx)
     conf = st.slider("Confidence threshold", 0.05, 0.95, 0.25, 0.05)
     iou = st.slider("NMS IoU", 0.1, 0.9, 0.5, 0.05)
     tiled = st.checkbox("Tiled inference (experimental, slower)", value=False,
