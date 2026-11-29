@@ -1,0 +1,71 @@
+{
+  "audit_of_provided_split": {
+    "images_per_provided_split": {
+      "train": 2772,
+      "valid": 366,
+      "test": 366
+    },
+    "unique_boards_per_provided_split": {
+      "train": 693,
+      "valid": 366,
+      "test": 366
+    },
+    "valid_boards_also_in_train": 366,
+    "test_boards_also_in_train": 366,
+    "valid_boards_also_in_test": 366,
+    "duplicate_train1_images_ignored": 1333,
+    "missing_label_files": 0,
+    "conclusion": "Provided valid/test are copies of training boards -> 100% leakage. Discarded and re-split by original board."
+  },
+  "new_split": {
+    "boards": {
+      "train": 485,
+      "test": 104,
+      "val": 104
+    },
+    "images": {
+      "train": 1940,
+      "test": 104,
+      "val": 104
+    },
+    "boxes": {
+      "train": 8132,
+      "test": 461,
+      "val": 459
+    },
+    "boards_per_class_per_split": {
+      "test": {
+        "missing_hole": 17,
+        "mouse_bite": 17,
+        "open_circuit": 18,
+        "short": 17,
+        "spur": 17,
+        "spurious_copper": 18
+      },
+      "train": {
+        "missing_hole": 81,
+        "mouse_bite": 81,
+        "open_circuit": 81,
+        "short": 81,
+        "spur": 80,
+        "spurious_copper": 81
+      },
+      "val": {
+        "missing_hole": 17,
+        "mouse_bite": 17,
+        "open_circuit": 17,
+        "short": 18,
+        "spur": 18,
+        "spurious_copper": 17
+      }
+    },
+    "patches": {
+      "train": 2033,
+      "test": 461,
+      "val": 459
+    },
+    "seed": 42
+  },
+  "deeppcb_images": 1500,
+  "deeppcb_boxes": 10013
+}
