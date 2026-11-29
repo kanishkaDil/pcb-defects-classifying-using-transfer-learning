@@ -78,6 +78,20 @@ All randomness is seeded with `42` (split, scikit-learn, PyTorch, Ultralytics `d
 | D10 | Flips (h + v) and 90° rotations as augmentation; no arbitrary rotation | PCB layouts are axis-aligned; arbitrary rotation would make axis-aligned boxes loose. |
 | D11 | DeepPCB `pin-hole` mapped to PKU `missing_hole` | Closest class, but not the same defect; reported as a limitation of the cross-dataset test. |
 
+## Results so far (validation split, 104 held-out boards)
+
+| Task | Model | Score |
+|---|---|---|
+| Defect type (patches) | HOG/LBP/HSV + SVM (baseline) | macro-F1 0.912 |
+| | ResNet-18, ImageNet, frozen | macro-F1 0.868 |
+| | ResNet-18 from scratch | macro-F1 0.998 |
+| | ResNet-18 / EfficientNet-B0, ImageNet, fine-tuned | macro-F1 0.998 |
+| Detection (full board) | YOLOv8n 640 px (baseline) | mAP@0.5 0.942 · recall 0.906 |
+| | YOLOv8n 1024 px (improved) | **mAP@0.5 0.964 · recall 0.946** · 7.7 ms/img |
+
+Full tables, figures and interpretation: [`docs/milestone2_report.md`](docs/milestone2_report.md).
+The test split and DeepPCB are held back for the final evaluation.
+
 ## Status
 
 - [x] Milestone 1: project definition
