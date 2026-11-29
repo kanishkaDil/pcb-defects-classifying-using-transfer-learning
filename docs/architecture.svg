@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .lane{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1.2}
+      .lt{font-size:13px;font-weight:700;fill:#334155;letter-spacing:.06em}
+      .box{fill:#fff;stroke:#64748b;stroke-width:1.3;rx:8}
+      .data{fill:#eff6ff;stroke:#3b82f6}
+      .model{fill:#f0fdf4;stroke:#16a34a}
+      .eval{fill:#fefce8;stroke:#ca8a04}
+      .app{fill:#fdf2f8;stroke:#db2777}
+      .warn{fill:#fef2f2;stroke:#dc2626}
+      .h{font-size:14px;font-weight:700;fill:#0f172a}
+      .t{font-size:11.5px;fill:#334155}
+      .s{font-size:10.5px;fill:#64748b;font-style:italic}
+      .ln{stroke:#475569;stroke-width:1.5;fill:none;marker-end:url(#a)}
+      .dash{stroke-dasharray:5 4}
+    </style>
+  </defs>
+  <rect width="1280" height="760" fill="#ffffff"/>
+  <text x="640" y="30" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">PCB Defect Detection: System Architecture</text>
+
+  <!-- lanes -->
+  <rect class="lane" x="16" y="48" width="1248" height="190" rx="10"/>
+  <text class="lt" x="30" y="70">1 · DATA PIPELINE</text><text class="s" x="1250" y="70" text-anchor="end">src/prepare_data.py · src/eda.py</text>
+  <rect class="lane" x="16" y="252" width="1248" height="200" rx="10"/>
+  <text class="lt" x="30" y="274">2 · MODELLING</text>
+  <rect class="lane" x="16" y="466" width="610" height="280" rx="10"/>
+  <text class="lt" x="30" y="488">3 · EVALUATION</text><text class="s" x="612" y="488" text-anchor="end">src/common_eval.py</text>
+  <rect class="lane" x="640" y="466" width="624" height="280" rx="10"/>
+  <text class="lt" x="654" y="488">4 · APPLICATION</text><text class="s" x="1250" y="488" text-anchor="end">app/app.py · src/infer.py</text>
+
+  <!-- data lane -->
+  <rect class="box data" x="32" y="86" width="190" height="136"/>
+  <text class="h" x="44" y="108">Raw data (Kaggle)</text>
+  <text class="t" x="44" y="128">PKU-Market-PCB</text>
+  <text class="t" x="44" y="144">693 boards + 3 aug copies</text>
+  <text class="t" x="44" y="160">6 classes, 2,953 boxes</text>
+  <text class="t" x="44" y="182">DeepPCB</text>
+  <text class="t" x="44" y="198">1,500 binarised images</text>
+
+  <rect class="box warn" x="252" y="86" width="210" height="136"/>
+  <text class="h" x="264" y="108">Audit &amp; cleaning</text>
+  <text class="t" x="264" y="128">• drop 1,333 duplicate imgs</text>
+  <text class="t" x="264" y="144">   (train/images/train1)</text>
+  <text class="t" x="264" y="160">• provided val/test = copies</text>
+  <text class="t" x="264" y="176">   of train boards → discard</text>
+  <text class="t" x="264" y="192">• verify class ids, box bounds</text>
+  <text class="t" x="264" y="208">• index sizes, aug index</text>
+
+  <rect class="box data" x="492" y="86" width="210" height="136"/>
+  <text class="h" x="504" y="108">Board-level split</text>
+  <text class="t" x="504" y="128">stratified by defect type</text>
+  <text class="t" x="504" y="144">seed 42 · 70 / 15 / 15</text>
+  <text class="t" x="504" y="164">train 485 boards (+aug)</text>
+  <text class="t" x="504" y="180">val 104 · test 104 (orig only)</text>
+  <text class="s" x="504" y="206">no board in two splits</text>
+
+  <rect class="box data" x="732" y="86" width="166" height="40"/>
+  <text class="h" x="744" y="111" font-size="13">YOLO dataset</text>
+  <rect class="box data" x="732" y="134" width="166" height="40"/>
+  <text class="h" x="744" y="159" font-size="13">Defect patches 128²</text>
+  <rect class="box data" x="732" y="182" width="166" height="40"/>
+  <text class="h" x="744" y="207" font-size="13">DeepPCB → PKU ids</text>
+
+  <rect class="box eval" x="928" y="86" width="320" height="136"/>
+  <text class="h" x="940" y="108">Exploratory data analysis</text>
+  <text class="t" x="940" y="128">class balance · defects per board</text>
+  <text class="t" x="940" y="144">resolution · defect size vs input size</text>
+  <text class="t" x="940" y="160">location heat-map · aspect ratio</text>
+  <text class="t" x="940" y="176">colour stats · PKU vs DeepPCB gap</text>
+  <text class="s" x="940" y="204">→ docs/figures/, results/eda_stats.json</text>
+
+  <path class="ln" d="M222,154 H250"/>
+  <path class="ln" d="M462,154 H490"/>
+  <path class="ln" d="M702,140 H716 V106 H730"/>
+  <path class="ln" d="M702,154 H730"/>
+  <path class="ln" d="M222,210 C260,236 690,236 730,212"/>
+  <path class="ln" d="M898,154 H926"/>
+
+  <!-- modelling lane -->
+  <rect class="box model" x="32" y="290" width="370" height="146"/>
+  <text class="h" x="44" y="312">Method 1 · Classical baseline</text>
+  <text class="t" x="44" y="334">patch → HOG + LBP + HSV hist + edge stats</text>
+  <text class="t" x="44" y="350">(1,843-d feature vector, standardised)</text>
+  <text class="t" x="44" y="372">→ RBF-SVM   |   Random Forest</text>
+  <text class="t" x="44" y="394">tuning: GroupKFold(5) by board, macro-F1</text>
+  <text class="s" x="44" y="422">output: defect type · src/baseline_classical.py</text>
+
+  <rect class="box model" x="432" y="290" width="380" height="146"/>
+  <text class="h" x="444" y="312">Method 2 · CNN transfer learning</text>
+  <text class="t" x="444" y="334">patch 224² → ResNet-18 / EfficientNet-B0</text>
+  <text class="t" x="444" y="350">ImageNet weights</text>
+  <text class="t" x="444" y="372">ablation: frozen · fine-tune · scratch</text>
+  <text class="t" x="444" y="394">AdamW + OneCycle, flips / rot90 / jitter</text>
+  <text class="s" x="444" y="422">output: defect type · src/train_cnn.py</text>
+
+  <rect class="box model" x="842" y="290" width="406" height="146"/>
+  <text class="h" x="854" y="312">Method 3 · Object detection</text>
+  <text class="t" x="854" y="334">full board → YOLOv8n (COCO weights)</text>
+  <text class="t" x="854" y="350">fine-tuned at 640 px (baseline)</text>
+  <text class="t" x="854" y="366">and 1024 px (improved: small defects)</text>
+  <text class="t" x="854" y="388">planned: Faster R-CNN, tiling, scratch</text>
+  <text class="s" x="854" y="422">output: box + type + confidence · src/train_yolo.py</text>
+
+  <path class="ln" d="M732,166 H717 V236 C717,262 320,250 300,288"/>
+  <path class="ln" d="M717,236 C717,262 650,256 640,288"/>
+  <path class="ln" d="M898,98 H913 V236 C913,262 1100,256 1110,288"/>
+
+  <!-- evaluation lane -->
+  <rect class="box eval" x="32" y="504" width="280" height="226"/>
+  <text class="h" x="44" y="526">Classification metrics</text>
+  <text class="t" x="44" y="548">macro-F1, accuracy</text>
+  <text class="t" x="44" y="564">per-class F1 / recall</text>
+  <text class="t" x="44" y="580">confusion matrix</text>
+  <text class="t" x="44" y="596">latency per patch</text>
+  <text class="h" x="44" y="630">Detection metrics</text>
+  <text class="t" x="44" y="652">mAP@0.5, mAP@0.5:0.95</text>
+  <text class="t" x="44" y="668">precision / recall per class</text>
+  <text class="t" x="44" y="684">ms per image</text>
+  <text class="s" x="44" y="712">→ results/metrics/*.json</text>
+
+  <rect class="box eval" x="332" y="504" width="280" height="226"/>
+  <text class="h" x="344" y="526">Protocol</text>
+  <text class="t" x="344" y="548">Milestone 2: validation split</text>
+  <text class="t" x="344" y="570">Final: test split used ONCE</text>
+  <text class="t" x="344" y="592">+ DeepPCB cross-dataset test</text>
+  <text class="t" x="344" y="620">Comparisons</text>
+  <text class="t" x="344" y="638">• classical vs CNN</text>
+  <text class="t" x="344" y="654">• pretrained vs scratch</text>
+  <text class="t" x="344" y="670">• frozen vs fine-tune</text>
+  <text class="t" x="344" y="686">• 640 vs 1024 input</text>
+
+  <path class="ln" d="M217,436 V502"/>
+  <path class="ln" d="M622,436 C622,470 300,470 280,502"/>
+  <path class="ln" d="M1045,436 C1045,470 330,460 290,502"/>
+
+  <!-- application lane -->
+  <rect class="box app" x="656" y="504" width="170" height="100"/>
+  <text class="h" x="668" y="526">User</text>
+  <text class="t" x="668" y="548">uploads PCB image</text>
+  <text class="t" x="668" y="564">or picks a val board</text>
+  <text class="t" x="668" y="580">sets conf / IoU</text>
+
+  <rect class="box app" x="856" y="504" width="190" height="100"/>
+  <text class="h" x="868" y="526">Streamlit UI</text>
+  <text class="t" x="868" y="548">app/app.py</text>
+  <text class="t" x="868" y="564">model selector</text>
+  <text class="t" x="868" y="580">pred vs ground truth</text>
+
+  <rect class="box app" x="1076" y="504" width="172" height="100"/>
+  <text class="h" x="1088" y="526">DefectDetector</text>
+  <text class="t" x="1088" y="548">src/infer.py</text>
+  <text class="t" x="1088" y="564">whole image or</text>
+  <text class="t" x="1088" y="580">tiles + class-wise NMS</text>
+
+  <rect class="box app" x="856" y="630" width="392" height="100"/>
+  <text class="h" x="868" y="652">Output</text>
+  <text class="t" x="868" y="674">annotated board (box + type + confidence)</text>
+  <text class="t" x="868" y="690">detections table · count per defect type</text>
+  <text class="t" x="868" y="706">inference time · downloadable image</text>
+
+  <rect class="box model" x="656" y="630" width="170" height="100"/>
+  <text class="h" x="668" y="652">models/</text>
+  <text class="t" x="668" y="674">yolov8n_640.pt</text>
+  <text class="t" x="668" y="690">yolov8n_1024.pt</text>
+  <text class="s" x="668" y="712">best.pt from training</text>
+
+  <path class="ln" d="M826,554 H854"/>
+  <path class="ln" d="M1046,554 H1074"/>
+  <path class="ln" d="M1162,604 V628"/>
+  <path class="ln" d="M741,630 V617 H1110 V606"/>
+  <path class="ln dash" d="M1248,400 C1272,440 1272,520 1250,540"/><text class="s" x="1240" y="470" text-anchor="end">best weights</text>
+</svg>
