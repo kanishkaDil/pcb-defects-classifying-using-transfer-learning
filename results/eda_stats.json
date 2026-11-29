@@ -1,0 +1,65 @@
+{
+  "boxes_per_class": {
+    "missing_hole": 497,
+    "mouse_bite": 492,
+    "open_circuit": 482,
+    "short": 491,
+    "spur": 488,
+    "spurious_copper": 503
+  },
+  "boards_per_class": {
+    "missing_hole": 115,
+    "mouse_bite": 115,
+    "open_circuit": 116,
+    "short": 116,
+    "spur": 115,
+    "spurious_copper": 116
+  },
+  "defects_per_image": {
+    "1": 1,
+    "2": 16,
+    "3": 232,
+    "4": 14,
+    "5": 412,
+    "6": 18
+  },
+  "all_boxes_in_image_share_one_class": true,
+  "distinct_resolutions": 10,
+  "width_range": [
+    2240,
+    3056
+  ],
+  "height_range": [
+    1586,
+    2530
+  ],
+  "median_defect_side_px_at_640": 18.21981981981982,
+  "share_defects_below_16px_at_640": 0.3647138503217067,
+  "median_defect_side_px_at_1024": 29.151711711711712,
+  "share_defects_below_16px_at_1024": 0.06772773450728073,
+  "median_box_area_pct": 0.07171329978921603,
+  "median_box_px": [
+    64.0,
+    63.0
+  ],
+  "pku_mean_rgb": [
+    20.5,
+    85.7,
+    27.9
+  ],
+  "deeppcb_mean_rgb": [
+    171.6,
+    171.6,
+    171.6
+  ],
+  "deeppcb_is_grayscale_or_binary": true,
+  "deeppcb_boxes_per_class": {
+    "missing_hole": 1501,
+    "mouse_bite": 1965,
+    "open_circuit": 1942,
+    "short": 1506,
+    "spur": 1625,
+    "spurious_copper": 1474
+  },
+  "deeppcb_median_box_area_pct": 0.289065
+}
