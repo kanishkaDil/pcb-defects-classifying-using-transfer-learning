@@ -1,0 +1,22 @@
+# Raw data (download from Kaggle, see README)
+archive (2)/
+*.zip
+images_bbox_mask/
+data/
+
+# Environments / caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# Large training artefacts (weights are reproducible from the scripts)
+models/
+*.pt
+results/yolo_runs/
+results/yolo_eval/
+results/logs/
+
+# Course material (not my work)
+Capstone Project – Student Guide.pdf
